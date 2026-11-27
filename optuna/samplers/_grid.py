@@ -117,6 +117,8 @@ class GridSampler(BaseSampler):
         self, search_space: Mapping[str, Sequence[GridValueType]], seed: int | None = None
     ) -> None:
         for param_name, param_values in search_space.items():
+            if len(param_values) == 0:
+                raise ValueError(f"Parameter '{param_name}' has an empty candidate sequence.")
             for value in param_values:
                 self._check_value(param_name, value)
 

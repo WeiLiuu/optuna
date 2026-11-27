@@ -168,6 +168,11 @@ def test_study_optimize_with_multiple_search_spaces() -> None:
         assert sampler_0._same_search_space(t.system_attrs["search_space"])
 
 
+def test_empty_parameter_sequence_raises() -> None:
+    with pytest.raises(ValueError, match="Parameter 'width' has an empty candidate sequence"):
+        samplers.GridSampler({"width": []})
+
+
 def test_cast_value() -> None:
     samplers.GridSampler._check_value("x", None)
     samplers.GridSampler._check_value("x", True)
